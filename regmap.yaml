@@ -19,6 +19,21 @@ regs:
     array: { count: 4, stride: 4 }
     fields:
       - { name: val, width: 32, sw: rw, hw: r, reset: 0 }
+  - name: pvpanic_cap
+    offset: 0x20
+    desc: Supported pvpanic events bitmap (bit0 PANICKED, bit1 CRASH_LOADED)
+    feature: pvpanic
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: pvpanic_evt
+    offset: 0x24
+    desc: Write pvpanic guest event (1=PANICKED, 2=CRASH_LOADED)
+    feature: pvpanic
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: pvpanic_sts
+    offset: 0x28
+    desc: Latched pvpanic event history bitmap
+    feature: pvpanic
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
   - name: arch_id
     offset: 0xF4
     desc: architecture identifier

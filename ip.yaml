@@ -6,7 +6,7 @@ lang: bsv
 identity:
   slug: syscon-xirang-bsv
   display_name: System controller and test finisher
-  summary: QEMU sifive,test0 / syscon-poweroff / syscon-reboot finisher with scratchpad registers.
+  summary: QEMU sifive,test0 finisher, scratchpad, and optional pvpanic-mmio event monitor.
   category: peripheral
   subcategories:
   - syscon
@@ -21,12 +21,18 @@ contract:
     aw: 8
     dw: 32
 params: {}
-features: {}
+features:
+  pvpanic:
+    type: bool
+    default: false
+    desc: Enable QEMU/Cloud-Hypervisor pvpanic-mmio capability and panic event registers
 test:
   unused:
   - finisher
   - finisher_wr
   - scratch
+  extra:
+  - pvpanic: true
 emit:
 - kind: bsv
   package: Syscon

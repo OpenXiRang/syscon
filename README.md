@@ -1,12 +1,8 @@
 # syscon
 
-QEMU `sifive,test0` / `syscon-poweroff` / `syscon-reboot` finisher and scratchpad controller.
+System controller, test finisher, and optional QEMU `pvpanic-mmio` event reporter IP (`RegIf` APB4 slave).
 
-## Registers
+## Features
 
-| Offset | Name | Description |
-| :---: | :---: | :---: |
-| 0x00 | `finisher` | Write `0x5555` pass/poweroff, `0x7777` reboot, `0x3333\|(code<<16)` fail |
-| 0x04 | `rst_cause` | Latched reset/exit cause |
-| 0x10..0x1C | `scratch0..3` | General-purpose 32-bit scratchpad registers |
-
+- Baseline (`pvpanic: false`): SiFive `test` / `syscon` finisher (`0x5555` poweroff, `0x7777` reboot, `0x3333 | (code<<16)` fail), `rst_cause`, and 4x 32-bit `scratch` registers.
+- Optional QEMU/Cloud-Hypervisor `pvpanic-mmio` (`pvpanic: true`): `pvpanic_cap` (`0x20` = `3`), `pvpanic_evt` (`0x24` W), `pvpanic_sts` (`0x28` R), and `panicked` output signal.
