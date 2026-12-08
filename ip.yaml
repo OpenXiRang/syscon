@@ -1,0 +1,41 @@
+name: syscon
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: syscon-xirang-bsv
+  display_name: System controller and test finisher
+  summary: QEMU sifive,test0 / syscon-poweroff / syscon-reboot finisher with scratchpad registers.
+  category: peripheral
+  subcategories:
+  - syscon
+  ip_family: syscon
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+params: {}
+features: {}
+test:
+  unused:
+  - finisher
+  - finisher_wr
+  - scratch
+emit:
+- kind: bsv
+  package: Syscon
+  module: mkSyscon
+  config_type: SysconCfg
+  interface: SysconIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1

@@ -1,0 +1,36 @@
+ip: syscon
+contract: { aw: 8, dw: 32 }
+base: 0x00100000
+size: 0x100
+regs:
+  - name: finisher
+    offset: 0x00
+    desc: test finisher command (0x5555 poweroff, 0x7777 reboot, 0x3333|(code<<16) fail)
+    fields:
+      - { name: val, width: 32, sw: rw, hw: r, swmod: true, reset: 0 }
+  - name: rst_cause
+    offset: 0x04
+    desc: latched exit or reset cause
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, reset: 0 }
+  - name: scratch
+    offset: 0x10
+    desc: software scratchpad registers
+    array: { count: 4, stride: 4 }
+    fields:
+      - { name: val, width: 32, sw: rw, hw: r, reset: 0 }
+  - name: arch_id
+    offset: 0xF4
+    desc: architecture identifier
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, reset: 0 }
+  - name: cap
+    offset: 0xF8
+    desc: hardware capability mask
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, reset: 0 }
+  - name: version
+    offset: 0xFC
+    desc: IP revision identifier
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, reset: 0 }
